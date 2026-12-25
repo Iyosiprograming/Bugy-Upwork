@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Apparel & Accessories">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#383B40"/>
+      <stop offset="100%" stop-color="#232528"/>
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#909aa2"/>
+      <stop offset="100%" stop-color="#4f585f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#cbg)"/>
+  <circle cx="640" cy="90" r="180" fill="#ffffff" opacity="0.06"/>
+  <g transform="translate(290, -25) scale(0.88)">
+    
+            <path d="M236 168 Q300 120 364 168 L458 232 L434 396 L392 388 L392 478 L208 478 L208 388 L166 396 L142 232 Z" fill="url(#prodGrad)"/>
+            <path d="M245 170 Q300 220 355 170" fill="none" stroke="#4f585f" stroke-width="10"/>
+            <rect x="234" y="346" width="132" height="72" rx="18" fill="#4f585f" opacity="0.2"/>
+            <line x1="286" y1="196" x2="286" y2="262" stroke="#909aa2" stroke-width="4" stroke-linecap="round"/>
+            <line x1="314" y1="196" x2="314" y2="262" stroke="#909aa2" stroke-width="4" stroke-linecap="round"/>
+        
+  </g>
+</svg>

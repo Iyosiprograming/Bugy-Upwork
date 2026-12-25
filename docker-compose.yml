@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kestrel-postgres
+    environment:
+      POSTGRES_DB: kestrel_goods
+      POSTGRES_USER: kestrel
+      POSTGRES_PASSWORD: kestrel_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kestrel -d kestrel_goods"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./Backend
+    container_name: kestrel-backend
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://kestrel:kestrel_dev@postgres:5432/kestrel_goods
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173,http://127.0.0.1:5173
+      JWT_SECRET_KEY: dev-only-insecure-secret-change-me-in-production-32bytes
+      PAYMENT_PROVIDER: simulated
+      PAYMENT_WEBHOOK_SECRET: dev-webhook-secret-change-me
+      LOG_JSON: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./Frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+    container_name: kestrel-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

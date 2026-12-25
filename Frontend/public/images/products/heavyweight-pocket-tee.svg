@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Heavyweight 260gsm Pocket Tee - Obsidian / M">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F0EA"/>
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#505357"/>
+      <stop offset="55%" stop-color="#1F2328"/>
+      <stop offset="100%" stop-color="#181b1f"/>
+    </linearGradient>
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F2328" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1F2328" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgGrad)"/>
+  <circle cx="490" cy="110" r="140" fill="#1F2328" opacity="0.06"/>
+  <ellipse cx="300" cy="508" rx="158" ry="26" fill="url(#shadowGrad)"/>
+  
+            <path d="M225 162 L265 186 Q300 202 335 186 L375 162 L462 222 L428 286 L388 262 L388 476 L212 476 L212 262 L172 286 L138 222 Z" fill="url(#prodGrad)"/>
+            <rect x="322" y="286" width="44" height="50" rx="6" fill="#16191c" opacity="0.22"/>
+        
+</svg>

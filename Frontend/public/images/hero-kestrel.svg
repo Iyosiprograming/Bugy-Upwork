@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Kestrel Goods Everyday Collection">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#192120"/>
+      <stop offset="55%" stop-color="#27342E"/>
+      <stop offset="100%" stop-color="#3C493F"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="76%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#D9C3A3" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#D9C3A3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tableGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B513E"/>
+      <stop offset="100%" stop-color="#4A3628"/>
+    </linearGradient>
+    <linearGradient id="packGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#566959"/>
+      <stop offset="100%" stop-color="#2E3C31"/>
+    </linearGradient>
+    <linearGradient id="mugGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CF7A5B"/>
+      <stop offset="100%" stop-color="#9A482E"/>
+    </linearGradient>
+    <linearGradient id="kbdGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D4D8DC"/>
+      <stop offset="100%" stop-color="#8C9298"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#heroBg)"/>
+  <rect width="1600" height="900" fill="url(#sunGlow)"/>
+  <path d="M0 640 L1600 640 L1600 900 L0 900 Z" fill="url(#tableGrad)"/>
+  <line x1="0" y1="640" x2="1600" y2="640" stroke="#9B7A5E" stroke-width="2" opacity="0.45"/>
+
+  <!-- Subtle architectural grid -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="900" y1="0" x2="900" y2="640"/>
+    <line x1="1150" y1="0" x2="1150" y2="640"/>
+    <line x1="1400" y1="0" x2="1400" y2="640"/>
+    <line x1="760" y1="220" x2="1600" y2="220"/>
+    <line x1="760" y1="430" x2="1600" y2="430"/>
+  </g>
+
+  <!-- Backpack silhouette -->
+  <g transform="translate(880, 145)">
+    <ellipse cx="195" cy="542" rx="145" ry="22" fill="#000" opacity="0.28"/>
+    <rect x="130" y="62" width="130" height="45" rx="22" fill="none" stroke="#222D25" stroke-width="18"/>
+    <rect x="60" y="96" width="270" height="432" rx="54" fill="url(#packGrad)"/>
+    <path d="M60 220 Q195 256 330 220 L330 264 Q195 298 60 264 Z" fill="#1F2A22" opacity="0.34"/>
+    <rect x="98" y="302" width="194" height="158" rx="24" fill="#6F8473" opacity="0.22" stroke="#1F2A22" stroke-width="2" stroke-opacity="0.35"/>
+    <rect x="180" y="176" width="30" height="24" rx="5" fill="#C9B79C"/>
+    <rect x="138" y="338" width="114" height="8" rx="4" fill="#C9B79C" opacity="0.72"/>
+  </g>
+
+  <!-- Lantern -->
+  <g transform="translate(1258, 300)">
+    <ellipse cx="90" cy="390" rx="72" ry="16" fill="#000" opacity="0.28"/>
+    <path d="M46 116 C46 52, 134 52, 134 116" fill="none" stroke="#262A2C" stroke-width="10" stroke-linecap="round"/>
+    <rect x="28" y="114" width="124" height="30" rx="10" fill="#2A3236"/>
+    <rect x="40" y="144" width="100" height="158" rx="16" fill="#FFF0C4" opacity="0.88"/>
+    <ellipse cx="90" cy="224" rx="28" ry="44" fill="#FFD970"/>
+    <rect x="22" y="300" width="136" height="80" rx="18" fill="#2A3236"/>
+    <circle cx="90" cy="340" r="10" fill="#C29F63"/>
+  </g>
+
+  <!-- Keyboard -->
+  <g transform="translate(760, 620) rotate(-3)">
+    <rect x="0" y="30" width="380" height="118" rx="14" fill="#000" opacity="0.25"/>
+    <rect x="0" y="0" width="380" height="122" rx="14" fill="url(#kbdGrad)"/>
+    <rect x="12" y="12" width="356" height="98" rx="8" fill="#2D3135"/>
+    <rect x="20" y="20" width="22" height="20" rx="3" fill="#B45E41"/>
+    <rect x="47" y="20" width="22" height="20" rx="3" fill="#E6E1D6"/>
+    <rect x="74" y="20" width="22" height="20" rx="3" fill="#E6E1D6"/>
+    <rect x="101" y="20" width="22" height="20" rx="3" fill="#E6E1D6"/>
+    <rect x="128" y="20" width="22" height="20" rx="3" fill="#E6E1D6"/>
+    <rect x="155" y="20" width="22" height="20" rx="3" fill="#E6E1D6"/>
+    <rect x="182" y="20" width="22" height="20" rx="3" fill="#E6E1D6"/>
+    <rect x="209" y="20" width="22" height="20" rx="3" fill="#E6E1D6"/>
+    <rect x="236" y="20" width="22" height="20" rx="3" fill="#E6E1D6"/>
+    <rect x="263" y="20" width="22" height="20" rx="3" fill="#E6E1D6"/>
+    <rect x="290" y="20" width="22" height="20" rx="3" fill="#E6E1D6"/>
+    <rect x="317" y="20" width="42" height="20" rx="3" fill="#3E5245"/>
+    <rect x="20" y="46" width="338" height="20" rx="3" fill="#E6E1D6" opacity="0.9"/>
+    <rect x="20" y="72" width="338" height="20" rx="3" fill="#DCD6C9" opacity="0.88"/>
+    <rect x="100" y="96" width="160" height="10" rx="3" fill="#E6E1D6"/>
+  </g>
+
+  <!-- Tumbler -->
+  <g transform="translate(1165, 535)">
+    <ellipse cx="64" cy="242" rx="52" ry="12" fill="#000" opacity="0.32"/>
+    <rect x="16" y="0" width="96" height="24" rx="10" fill="#222528"/>
+    <path d="M10 20 L118 20 L104 228 Q102 240 88 240 L40 240 Q26 240 24 228 Z" fill="url(#mugGrad)"/>
+    <rect x="26" y="42" width="12" height="168" rx="6" fill="#fff" opacity="0.18"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Axis 9-in-1 USB-C Hub - Space Grey">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F0EA"/>
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7e8185"/>
+      <stop offset="55%" stop-color="#5A5E63"/>
+      <stop offset="100%" stop-color="#46494d"/>
+    </linearGradient>
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F2328" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1F2328" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgGrad)"/>
+  <circle cx="490" cy="110" r="140" fill="#5A5E63" opacity="0.06"/>
+  <ellipse cx="300" cy="508" rx="158" ry="26" fill="url(#shadowGrad)"/>
+  
+            <rect x="155" y="268" width="290" height="92" rx="18" fill="url(#prodGrad)"/>
+            <rect x="182" y="302" width="28" height="22" rx="4" fill="#404347" opacity="0.75"/><rect x="226" y="302" width="28" height="22" rx="4" fill="#404347" opacity="0.75"/><rect x="270" y="302" width="28" height="22" rx="4" fill="#404347" opacity="0.75"/><rect x="314" y="302" width="28" height="22" rx="4" fill="#404347" opacity="0.75"/><rect x="358" y="302" width="28" height="22" rx="4" fill="#404347" opacity="0.75"/>
+            <path d="M445 314 L490 314 C512 314 512 248 480 248" fill="none" stroke="#404347" stroke-width="10" stroke-linecap="round"/>
+        
+</svg>

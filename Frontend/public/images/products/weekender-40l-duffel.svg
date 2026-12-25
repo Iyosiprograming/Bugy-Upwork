@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Drift 40L Weekender Duffel - Charcoal">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F0EA"/>
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5b5f62"/>
+      <stop offset="55%" stop-color="#2E3236"/>
+      <stop offset="100%" stop-color="#23272a"/>
+    </linearGradient>
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F2328" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1F2328" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgGrad)"/>
+  <circle cx="490" cy="110" r="140" fill="#2E3236" opacity="0.06"/>
+  <ellipse cx="300" cy="508" rx="158" ry="26" fill="url(#shadowGrad)"/>
+  
+            <path d="M228 242 C228 165, 372 165, 372 242" fill="none" stroke="#212426" stroke-width="14" stroke-linecap="round"/>
+            <rect x="122" y="238" width="356" height="202" rx="48" fill="url(#prodGrad)"/>
+            <rect x="172" y="238" width="22" height="202" fill="#212426" opacity="0.24"/>
+            <rect x="406" y="238" width="22" height="202" fill="#212426" opacity="0.24"/>
+            <line x1="168" y1="268" x2="432" y2="268" stroke="#D7CFC2" stroke-width="4" opacity="0.55"/>
+            <rect x="255" y="318" width="90" height="62" rx="10" fill="#606366" opacity="0.16" stroke="#212426" stroke-width="2" stroke-opacity="0.25"/>
+        
+</svg>

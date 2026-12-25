@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Wool-Felt Desk Mat - Charcoal">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F0EA"/>
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#65676a"/>
+      <stop offset="55%" stop-color="#3A3D40"/>
+      <stop offset="100%" stop-color="#2d2f31"/>
+    </linearGradient>
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F2328" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1F2328" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgGrad)"/>
+  <circle cx="490" cy="110" r="140" fill="#3A3D40" opacity="0.06"/>
+  <ellipse cx="300" cy="508" rx="158" ry="26" fill="url(#shadowGrad)"/>
+  
+            <rect x="92" y="218" width="416" height="210" rx="18" fill="url(#prodGrad)"/>
+            <rect x="108" y="234" width="384" height="178" rx="12" fill="none" stroke="#696b6d" stroke-width="2" stroke-dasharray="6 6" opacity="0.45"/>
+            <rect x="148" y="280" width="180" height="84" rx="8" fill="#292b2e" opacity="0.2"/>
+            <ellipse cx="395" cy="322" rx="26" ry="38" fill="#292b2e" opacity="0.25"/>
+        
+</svg>

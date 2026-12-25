@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Leather & Brass Valet Tray - Obsidian">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F0EA"/>
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#505357"/>
+      <stop offset="55%" stop-color="#1F2328"/>
+      <stop offset="100%" stop-color="#181b1f"/>
+    </linearGradient>
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F2328" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1F2328" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgGrad)"/>
+  <circle cx="490" cy="110" r="140" fill="#1F2328" opacity="0.06"/>
+  <ellipse cx="300" cy="508" rx="158" ry="26" fill="url(#shadowGrad)"/>
+  
+            <rect x="155" y="210" width="290" height="214" rx="26" fill="url(#prodGrad)"/>
+            <path d="M155 280 Q300 318 445 280" fill="none" stroke="#54575b" stroke-width="4" opacity="0.4"/>
+            <rect x="178" y="232" width="244" height="170" rx="18" fill="none" stroke="#16191c" stroke-width="2" stroke-dasharray="8 7" opacity="0.35"/>
+            <circle cx="300" cy="360" r="10" fill="#B69B66" opacity="0.85"/>
+        
+</svg>

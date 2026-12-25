@@ -1,0 +1,452 @@
+================================================================================
+KESTREL GOODS — DEBUGGING CHALLENGE TICKET LIST (bug.txt)
+================================================================================
+
+NOTICE:
+These defects were intentionally introduced for local software engineering
+practice using synthetic development data and a simulated payment gateway.
+Do not deploy this application to production until all reported issues have
+been investigated, fixed, and verified with proper regression tests.
+
+Environment reminder:
+- Concurrency and transaction isolation behaviors should be investigated and
+  verified against PostgreSQL (not solely SQLite).
+- Use the synthetic local accounts documented in README.md.
+
+Summary:
+- Total challenges: 12
+- Backend: 5 (BUG-001 to BUG-005)
+- Integration (Frontend + Backend): 3 (BUG-006 to BUG-008)
+- Frontend: 4 (BUG-009 to BUG-012)
+- Difficulty mix: 3 Easy, 6 Intermediate, 3 Advanced
+
+--------------------------------------------------------------------------------
+BUG-001
+--------------------------------------------------------------------------------
+Title: Last-unit inventory can be sold to multiple customers simultaneously
+Difficulty: Advanced
+Affected area: Backend, Database
+Business impact:
+Selling more units than physically exist in the warehouse causes unfulfillable
+orders, emergency cancellations, refund overhead, customer dissatisfaction, and
+inaccurate stock reporting.
+
+Problem description:
+When two customers try to purchase the final remaining unit of the same product
+variant at almost the same time, the store allows both purchases to go through
+successfully even though only one unit is in stock. Inventory reports a non-zero
+or zero final count that does not reconcile with the number of paid orders
+created for that SKU.
+
+Steps to reproduce:
+1. Ensure the database is seeded (use a SKU with exactly 1 unit in stock, such
+   as Kestrel Tactile 75 Keyboard — Obsidian, SKU KST-TECH-001-OBS).
+2. Sign in as two separate customers (for example, sam.chen@kestrelgoods.example
+   and taylor.brooks@kestrelgoods.example).
+3. Add 1 unit of the last-in-stock variant to each customer's cart.
+4. Submit checkout requests for both customers concurrently (for example, using
+   two parallel HTTP requests, browser tabs, or a load-testing tool against
+   PostgreSQL).
+5. Inspect the HTTP status codes, created orders, and remaining stock quantity
+   for that SKU.
+
+Expected behavior:
+Only one checkout should succeed and decrement stock from 1 to 0. The second
+concurrent checkout should be rejected because the item is no longer available.
+
+Actual behavior:
+Both checkout requests return HTTP 201 Created, two separate paid orders are
+created for the single unit, and the final stock quantity reads 0 rather than
+reflecting the oversold demand.
+
+--------------------------------------------------------------------------------
+BUG-002
+--------------------------------------------------------------------------------
+Title: Signed-in customers can view another customer's order details
+Difficulty: Intermediate
+Affected area: Backend, Security
+Business impact:
+This is a serious privacy and authorization flaw exposing customer order
+contents, totals, tracking information, and shipping addresses to unauthorized
+accounts.
+
+Problem description:
+While the order history list only shows orders belonging to the authenticated
+user, retrieving an individual order directly by its order ID returns order data
+even when the signed-in user does not own that order.
+
+Steps to reproduce:
+1. Sign in as alex.rivera@kestrelgoods.example and copy the ID of one of their
+   existing orders from the order history API or browser URL.
+2. Sign in as a different regular customer account, such as
+   jordan.lee@kestrelgoods.example.
+3. Request the copied order ID directly (either via the order detail API
+   endpoint using Jordan's bearer token, or by opening Alex's order URL while
+   signed in as Jordan).
+
+Expected behavior:
+The request should be denied (HTTP 403 Forbidden or 404 Not Found), and no data
+belonging to another customer should be returned.
+
+Actual behavior:
+The server responds with HTTP 200 OK and returns Alex Rivera's full order
+details, line items, customer email, and shipping address to Jordan Lee.
+
+--------------------------------------------------------------------------------
+BUG-003
+--------------------------------------------------------------------------------
+Title: Global coupon redemption limit can be exceeded across multiple orders
+Difficulty: Intermediate
+Affected area: Backend, Database
+Business impact:
+Promotions with strict usage caps (such as single-use vouchers or limited
+flash-sale codes) can be redeemed repeatedly, causing direct revenue loss and
+violating campaign budgets.
+
+Problem description:
+A single-use promotion code configured with a global maximum of 1 redemption can
+be successfully applied and redeemed on multiple orders when orders are placed
+before payment completion or submitted close together.
+
+Steps to reproduce:
+1. Confirm the seeded coupon LIMITED1 is active with max_uses = 1 and
+   times_used = 0 in the Admin Coupons screen.
+2. Sign in as two separate customers (for example, sam.chen and taylor.brooks)
+   and add an eligible item (at least $30.00 subtotal) to each cart.
+3. Have both customers complete checkout using coupon code LIMITED1 with the
+   simulated outcome set to "Pending / async webhook" (test card 0001).
+4. Complete payment for both orders (via the "Retry Payment" button in order
+   details or payment processing endpoint using outcome "succeed").
+5. Check the coupon usage counter in the Admin Coupons page.
+
+Expected behavior:
+Once the single-use coupon is reserved or claimed by the first valid order, the
+second order should be rejected (or blocked from redeeming the exhausted code),
+and times_used should never exceed max_uses (1).
+
+Actual behavior:
+Both orders accept LIMITED1 with the $25.00 discount, both payments succeed, and
+the coupon's times_used counter increases to 2 despite max_uses being 1.
+
+--------------------------------------------------------------------------------
+BUG-004
+--------------------------------------------------------------------------------
+Title: Stock is restored twice when a cancelled paid order is later refunded
+Difficulty: Intermediate
+Affected area: Backend, Database
+Business impact:
+Phantom inventory inflates stock counts in the catalog and warehouse ledger,
+causing the store to advertise and sell items that do not physically exist.
+
+Problem description:
+When a paid order is cancelled, the ordered quantities are properly added back
+to stock. However, when that same cancelled order is subsequently marked as
+refunded in the admin console, the ordered quantities are added back to stock a
+second time.
+
+Steps to reproduce:
+1. Pick an in-stock variant (for example, Harbor Zippered Tote 22L — Natural
+   Ecru) and record its current stock quantity (e.g., S).
+2. As a customer, purchase 2 units of that variant with an approved simulated
+   payment. Confirm stock drops to S - 2.
+3. Sign in as admin@kestrelgoods.example and open the new order in Admin Orders.
+4. Transition the order status from "Paid" to "Cancelled". Confirm stock returns
+   to S.
+5. Transition the same order from "Cancelled" to "Refunded".
+6. Check the variant's stock quantity and Inventory Movement Ledger.
+
+Expected behavior:
+Refunding an order whose items were already returned to inventory during
+cancellation should not add stock a second time. Stock should remain at S.
+
+Actual behavior:
+Inventory is incremented again during the refund step, leaving stock at S + 2
+(two phantom units above the original count) with two separate restock ledger
+entries for the same order.
+
+--------------------------------------------------------------------------------
+BUG-005
+--------------------------------------------------------------------------------
+Title: Product catalog shows duplicate items and wrong totals when filtering by price or availability
+Difficulty: Easy
+Affected area: Backend, Database
+Business impact:
+Customers see the same product repeated multiple times in search results,
+confusing product counts, and skewed pagination across filtered pages.
+
+Problem description:
+Unfiltered browsing and category-only browsing return accurate product counts.
+However, applying a price range filter or enabling "In stock only" causes
+products with multiple matching options/variants to appear repeatedly on the
+same page and inflates the reported total product count.
+
+Steps to reproduce:
+1. Open the storefront catalog page (all products) and note the total count
+   (54 products with the default seed).
+2. Enable the "In stock only" filter checkbox (or apply a price filter such as
+   Min $20 / Max $200).
+3. Observe the product count header and the product cards displayed on the page.
+
+Expected behavior:
+Each matching product should appear exactly once in the catalog listing, and
+the total count should reflect the number of distinct matching products (never
+exceeding 54 for the default seed).
+
+Actual behavior:
+Multi-variant products appear two, three, or four times in a row, and the
+reported total jumps far above 54 (for example, 117 matches when filtering by
+"In stock only" with only 28 unique products returned in the first 60 rows).
+
+--------------------------------------------------------------------------------
+BUG-006
+--------------------------------------------------------------------------------
+Title: Repeated or retried checkout submissions create duplicate orders
+Difficulty: Advanced
+Affected area: Integration
+Business impact:
+Double-clicks on slow networks or automated client retries result in customers
+being charged twice, receiving duplicate shipments, and draining inventory
+multiple times for a single intended purchase.
+
+Problem description:
+The checkout workflow attempts to protect repeated requests with an idempotency
+key, yet retrying or repeating the same checkout request with the same key
+creates a brand-new order every time instead of returning the original order.
+
+Steps to reproduce:
+1. Sign in as a customer and add an in-stock item to the cart.
+2. Call the checkout endpoint twice using the exact same X-Idempotency-Key
+   header (as sent by the storefront client), or simulate slow network retries
+   during checkout submission.
+3. Also inspect the Network tab in browser DevTools while placing an order from
+   the Checkout page across repeated attempts.
+4. Check the customer's Order History and the product's inventory count.
+
+Expected behavior:
+Repeating a checkout request with the same idempotency key should be safely
+deduplicated: only one order should exist, stock should be decremented once,
+and subsequent retries should return the original order result.
+
+Actual behavior:
+Every submission creates a new order record with its own order number, payment
+record, and stock deduction, resulting in duplicate orders for the same key.
+
+--------------------------------------------------------------------------------
+BUG-007
+--------------------------------------------------------------------------------
+Title: Guest cart merge overwrites existing saved item quantities after sign-in
+Difficulty: Intermediate
+Affected area: Integration
+Business impact:
+Returning customers who shop briefly before signing in silently lose items that
+were already saved in their account cart, reducing order sizes and causing
+frustration at checkout.
+
+Problem description:
+When a guest shopper adds a brand-new product variant and signs in, that item
+appears in their account cart as expected. However, if the guest adds a variant
+that is already present in the customer's saved cart, signing in replaces the
+saved quantity with the guest quantity instead of combining them.
+
+Steps to reproduce:
+1. Sign in as alex.rivera@kestrelgoods.example and verify their saved cart
+   already contains 2 units of Ridge 20oz Insulated Tumbler (Obsidian,
+   SKU KST-DRIN-001-OBS).
+2. Sign out.
+3. While browsing as a guest, add 1 unit of Ridge 20oz Insulated Tumbler
+   (Obsidian) to the guest cart.
+4. Sign back in as alex.rivera@kestrelgoods.example.
+5. Open the shopping cart.
+
+Expected behavior:
+The merged cart should combine quantities and contain 3 units (2 saved + 1 from
+guest session), capped only if stock is lower than 3.
+
+Actual behavior:
+The cart shows only 1 unit, silently discarding the 2 units that were previously
+saved in Alex's account cart.
+
+--------------------------------------------------------------------------------
+BUG-008
+--------------------------------------------------------------------------------
+Title: Declined checkout payment displays "Order Confirmed!" and leaves order stuck in processing state
+Difficulty: Advanced
+Affected area: Integration
+Business impact:
+Customers believe their order succeeded even though payment failed, leading to
+missed fulfillment, angry support inquiries, confused retry flows, and
+mismatched order vs. payment records.
+
+Problem description:
+When a simulated payment is declined during checkout, the payment record is
+accurately marked as failed, yet the storefront still sends the user to the
+confirmation page congratulating them on a confirmed order, and the order
+status does not accurately reflect that payment failed and awaits retry.
+
+Steps to reproduce:
+1. Sign in as a customer and add any in-stock product to the cart.
+2. Go to Checkout and fill in a valid shipping address.
+3. Under "Simulated Gateway Outcome", select "Decline payment (test card 0002)".
+4. Submit the order.
+5. Observe the page shown immediately after submission, the displayed order
+   status badge, and the payment status inside Order Details.
+
+Expected behavior:
+The customer should see a clear payment failure notification (not a green
+"Order Confirmed!" message) and be directed to retry payment or review the
+order in a pending/payment-required state aligned with the failed payment.
+
+Actual behavior:
+The application redirects to the Order Confirmation screen with a green
+checkmark and "Order Confirmed! Thank you for your purchase.", while the order
+status reads "Payment Processing" even though the underlying payment status is
+"failed".
+
+--------------------------------------------------------------------------------
+BUG-009
+--------------------------------------------------------------------------------
+Title: Header cart badge and cart drawer stay stale after updating or removing items on the Cart page
+Difficulty: Easy
+Affected area: Frontend
+Business impact:
+Customers see conflicting item counts across the page (for example, header says
+3 items while the Cart page shows 1), eroding confidence in what they are about
+to buy or pay for.
+
+Problem description:
+Updating an item's quantity or deleting an item on the Cart page persists the
+change on the server and updates the Cart page list, but the cart badge in the
+top navigation bar and the slide-over Cart Drawer continue displaying the old
+quantities and subtotal until the browser page is manually refreshed.
+
+Steps to reproduce:
+1. Add 2 different items (or quantity 2 of one item) to the cart. Note the
+   header cart badge displays 2.
+2. Navigate to the Cart page (/cart).
+3. Click "+" to increase quantity to 4 (or click the trash icon to remove an
+   item).
+4. Look at the cart badge in the top header and open the Cart Drawer.
+
+Expected behavior:
+The header cart badge count and Cart Drawer contents should update immediately
+to match the Cart page and server state.
+
+Actual behavior:
+The Cart page shows the new quantity/items, but the header badge remains stuck
+at 2 and opening the Cart Drawer displays the previous stale items and totals
+until a full page reload occurs.
+
+--------------------------------------------------------------------------------
+BUG-010
+--------------------------------------------------------------------------------
+Title: Cart summary continues displaying a stale coupon discount after subtotal drops below minimum order
+Difficulty: Easy
+Affected area: Frontend
+Business impact:
+Customers see an artificially low estimated total on the Cart page that jumps
+sharply once they enter Checkout, creating distrust and cart abandonment.
+
+Problem description:
+After applying a coupon with a minimum spend requirement (such as SAVE20, which
+requires $100.00), reducing item quantities so the subtotal falls below the
+minimum displays the coupon warning message yet keeps subtracting the old
+dollar discount from the Estimated Total on the Cart page.
+
+Steps to reproduce:
+1. Add 3 units of a $40–$50 item (for example, Alpine 32oz Wide-Mouth Flask at
+   $44.00 each, subtotal $132.00) to the cart.
+2. Open the Cart page and apply coupon code SAVE20. Observe the discount line
+   (e.g., -$26.40) and Estimated Total.
+3. Reduce the quantity down to 1 unit (subtotal drops to $44.00, below SAVE20's
+   $100.00 minimum).
+4. Compare the coupon banner message, Discount line, and Estimated Total on the
+   Cart page against Checkout.
+
+Expected behavior:
+When the cart no longer qualifies for the applied coupon, the Discount line
+should drop to $0.00 (hidden) and Estimated Total should reflect the full
+undiscounted price plus shipping and tax.
+
+Actual behavior:
+The warning banner correctly states that a $100.00 minimum order is required,
+yet the Order Summary keeps showing the previous -$26.40 discount and an
+incorrectly lowered Estimated Total.
+
+--------------------------------------------------------------------------------
+BUG-011
+--------------------------------------------------------------------------------
+Title: Catalog filters fail to reset pagination and sorting wipes out active filters
+Difficulty: Intermediate
+Affected area: Frontend
+Business impact:
+Shoppers who combine browsing, searching, filtering, and sorting repeatedly hit
+misleading "No products found" screens or lose their narrowed search results,
+making product discovery frustrating.
+
+Problem description:
+There are two related navigation state problems in the product catalog:
+(a) Selecting a category, searching, or toggling availability while viewing a
+    page beyond page 1 keeps the old page number, returning empty results even
+    when matching products exist on page 1.
+(b) Changing the Sort dropdown clears all active search terms, category
+    selections, and price range filters.
+
+Steps to reproduce:
+Scenario A (pagination not reset):
+1. Open /products and navigate to page 3 (?page=3).
+2. Click the "Drinkware" category in the sidebar (which has 9 products, fitting
+   on 1 page).
+3. Observe the page displays "No products found" with page=3 still in the URL.
+
+Scenario B (sort drops filters):
+1. Open /products, filter by Category "Bags & Packs", enter a search query (or
+   price range), and apply it.
+2. Change the Sort dropdown from "Newest" to "Price: Low to High".
+3. Observe the URL and displayed products.
+
+Expected behavior:
+Applying or changing a filter should reset the page back to 1 so matching items
+are visible immediately. Changing the sort order should preserve all currently
+active filters and search parameters.
+
+Actual behavior:
+In Scenario A, the URL stays on page=3 and shows an empty state. In Scenario B,
+all existing category, search, price, and stock query parameters vanish,
+resetting the view back to the entire catalog.
+
+--------------------------------------------------------------------------------
+BUG-012
+--------------------------------------------------------------------------------
+Title: Stale variant selection and quantity persist when navigating to related products
+Difficulty: Intermediate
+Affected area: Frontend
+Business impact:
+Customers browsing between related items end up accidentally adding the wrong
+product or an unintended quantity to their cart, causing ordering mistakes and
+support/return volume.
+
+Problem description:
+When viewing a product detail page, selecting an option/quantity, and then
+clicking a card under "Related Gear", the page loads the new product's title,
+images, description, and specifications—but retains the previous product's
+selected variant identifier and quantity internally.
+
+Steps to reproduce:
+1. Open a product with multiple variants, such as Summit 28L Daypack.
+2. Select a variant option (for example, Obsidian) and increase the quantity
+   from 1 to 3.
+3. Scroll down to "Related Gear" and click another product (for example,
+   Harbor Zippered Tote 22L).
+4. Notice the displayed quantity on the new product page is still 3.
+5. Click "Add to Cart" without manually clicking a variant button on the new
+   product.
+6. Check the Cart Drawer to see which product and quantity were actually added.
+
+Expected behavior:
+Navigating to a different product should cleanly reset the selected variant to
+the new product's default available option and reset the quantity to 1.
+
+Actual behavior:
+The quantity remains stuck at 3, and clicking "Add to Cart" adds the previous
+product (Summit 28L Daypack) to the cart even though the shopper is viewing
+Harbor Zippered Tote 22L.

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Kiln Ceramic Pour-Over Dripper - Matte Basalt">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F0EA"/>
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5b5d5f"/>
+      <stop offset="55%" stop-color="#2D3033"/>
+      <stop offset="100%" stop-color="#232527"/>
+    </linearGradient>
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F2328" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1F2328" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgGrad)"/>
+  <circle cx="490" cy="110" r="140" fill="#2D3033" opacity="0.06"/>
+  <ellipse cx="300" cy="508" rx="158" ry="26" fill="url(#shadowGrad)"/>
+  
+            <path d="M368 232 C432 232, 432 390, 368 390" fill="none" stroke="#202224" stroke-width="18" stroke-linecap="round"/>
+            <path d="M220 190 L380 190 L405 456 Q408 480 382 480 L218 480 Q192 480 195 456 Z" fill="url(#prodGrad)" opacity="0.88"/>
+            <rect x="202" y="300" width="196" height="56" rx="10" fill="#202224" opacity="0.45"/>
+            <path d="M240 218 L224 445" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.2"/>
+        
+</svg>

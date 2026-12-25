@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Courier 10L Crossbody Sling - Field Khaki">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F0EA"/>
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a69f89"/>
+      <stop offset="55%" stop-color="#8D8468"/>
+      <stop offset="100%" stop-color="#6d6651"/>
+    </linearGradient>
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F2328" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1F2328" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgGrad)"/>
+  <circle cx="490" cy="110" r="140" fill="#8D8468" opacity="0.06"/>
+  <ellipse cx="300" cy="508" rx="158" ry="26" fill="url(#shadowGrad)"/>
+  
+            <path d="M135 280 Q215 170 300 230 Q395 290 465 215" fill="none" stroke="#655f4a" stroke-width="16" stroke-linecap="round" opacity="0.7"/>
+            <rect x="148" y="242" width="304" height="175" rx="52" fill="url(#prodGrad)"/>
+            <path d="M168 308 Q300 335 432 308" fill="none" stroke="#33373B" stroke-width="5" opacity="0.65"/>
+            <rect x="284" y="294" width="32" height="18" rx="5" fill="#33373B"/>
+            <rect x="220" y="352" width="160" height="36" rx="10" fill="#655f4a" opacity="0.22"/>
+        
+</svg>

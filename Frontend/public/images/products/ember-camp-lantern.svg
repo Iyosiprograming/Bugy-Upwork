@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Ember Rechargeable Lantern - Forest Green">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F0EA"/>
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5c7166"/>
+      <stop offset="55%" stop-color="#2F4A3C"/>
+      <stop offset="100%" stop-color="#24392e"/>
+    </linearGradient>
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F2328" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1F2328" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgGrad)"/>
+  <circle cx="490" cy="110" r="140" fill="#2F4A3C" opacity="0.06"/>
+  <ellipse cx="300" cy="508" rx="158" ry="26" fill="url(#shadowGrad)"/>
+  
+            <path d="M245 182 C245 112, 355 112, 355 182" fill="none" stroke="#21352b" stroke-width="12" stroke-linecap="round"/>
+            <rect x="218" y="178" width="164" height="36" rx="12" fill="url(#prodGrad)"/>
+            <rect x="234" y="214" width="132" height="196" rx="20" fill="#FFF1C2" opacity="0.82"/>
+            <ellipse cx="300" cy="312" rx="34" ry="52" fill="#FFE082" opacity="0.9"/>
+            <rect x="292" y="268" width="16" height="82" rx="8" fill="#F59E0B" opacity="0.9"/>
+            <rect x="210" y="408" width="180" height="72" rx="20" fill="url(#prodGrad)"/>
+            <circle cx="300" cy="444" r="14" fill="#B69B66"/>
+        
+</svg>

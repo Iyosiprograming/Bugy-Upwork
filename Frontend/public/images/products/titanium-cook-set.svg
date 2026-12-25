@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Ultralight Titanium Cookset - Raw Titanium">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F0EA"/>
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b1b4b9"/>
+      <stop offset="55%" stop-color="#9BA0A6"/>
+      <stop offset="100%" stop-color="#787c81"/>
+    </linearGradient>
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1F2328" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1F2328" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgGrad)"/>
+  <circle cx="490" cy="110" r="140" fill="#9BA0A6" opacity="0.06"/>
+  <ellipse cx="300" cy="508" rx="158" ry="26" fill="url(#shadowGrad)"/>
+  
+            <path d="M258 228 L342 228" stroke="#6f7377" stroke-width="10" stroke-linecap="round"/>
+            <rect x="190" y="246" width="220" height="196" rx="26" fill="url(#prodGrad)"/>
+            <rect x="180" y="232" width="240" height="24" rx="12" fill="#b3b6bb" opacity="0.65"/>
+            <rect x="410" y="290" width="58" height="14" rx="7" fill="#6f7377"/>
+            <rect x="410" y="368" width="58" height="14" rx="7" fill="#6f7377"/>
+        
+</svg>
